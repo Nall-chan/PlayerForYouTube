@@ -157,6 +157,12 @@
 
 ### 2. Changelog
 
+**Version 0.13:**  
+
+**Fehlerbehebungen**  
+
+* Unter Symcon 9.0 legte der Player Systemkonstanten von Symcon 9.1 an. Andere Module hielten das System dadurch für Version 9.1.  
+
 **Version 0.12:**  
 
 **Fehlerbehebungen**  

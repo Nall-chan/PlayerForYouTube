@@ -14,14 +14,6 @@ require_once dirname(__DIR__) . '/libs/RequestCounter.php';
 require_once dirname(__DIR__) . '/libs/Variables.php';
 require_once dirname(__DIR__) . '/libs/TileTexts.php';
 
-// Konstanten des Kernels, die erst ab Symcon 9.1 definiert sind (die Library setzt 9.0 voraus).
-// Vor 9.1 ist INSTANCE_VISUALIZATION_TYPE_HTML_FULLSCREEN gleich HTML (1), ab 9.1 setzt der Kernel den Wert 2.
-foreach (['INSTANCE_VISUALIZATION_TYPE_HTML' => 1, 'INSTANCE_VISUALIZATION_TYPE_HTML_FULLSCREEN' => 1, 'VARIABLE_ACTION_DISABLED' => 1] as $ConstantName => $ConstantValue) {
-    if (!defined($ConstantName)) {
-        define($ConstantName, $ConstantValue);
-    }
-}
-
 /**
  * YouTubeMusicPlayer
  *
@@ -174,8 +166,14 @@ class YouTubeMusicPlayer extends IPSModuleStrict
         $this->InitBuffer();
         // Nur hier: RegisterParent vergleicht mit dem bisherigen Parent, um dessen Meldungen abzumelden
         $this->ParentID = 0;
-        // Normale Kachel und Vollbild über das HTML-SDK gibt es erst ab Symcon 9.1
-        $this->SetVisualizationType(defined('INSTANCE_VISUALIZATION_TYPE_HTML_FULLSCREEN') ? constant('INSTANCE_VISUALIZATION_TYPE_HTML_FULLSCREEN') : INSTANCE_VISUALIZATION_TYPE_HTML);
+        // Normale Kachel und Vollbild über das HTML-SDK gibt es erst ab Symcon 9.1 (Wert 2), davor nur HTML (Wert 1).
+        // Die Konstanten nicht global per define() nachbilden: Ihr Vorhandensein dient anderen Modulen im selben
+        // PHP-Worker als Versionserkennung. Daher nur lesen, mit Zahlenwerten als Rückfall.
+        $this->SetVisualizationType(
+            defined('INSTANCE_VISUALIZATION_TYPE_HTML_FULLSCREEN')
+                ? (int) constant('INSTANCE_VISUALIZATION_TYPE_HTML_FULLSCREEN')
+                : (defined('INSTANCE_VISUALIZATION_TYPE_HTML') ? (int) constant('INSTANCE_VISUALIZATION_TYPE_HTML') : 1)
+        );
     }
 
     /**
