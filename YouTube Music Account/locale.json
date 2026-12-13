@@ -53,7 +53,7 @@
             "YouTube (InnerTube, with sign-in)": "YouTube (InnerTube, mit Anmeldung)",
             "Other": "Sonstige",
             "Only the YouTube Data API counts against the daily quota of the Google Cloud project. InnerTube is unofficial and has no published limit. The players count their Lounge requests themselves.": "Nur die YouTube Data API zählt gegen das Tageskontingent des Google-Cloud-Projekts. InnerTube ist inoffiziell und hat kein veröffentlichtes Limit. Die Player zählen ihre Lounge-Anfragen selbst.",
-            "This module is free for non-commercial use,\r\nDonations in support of the author are accepted here:": "Dieses Modul ist für die nicht kommerzielle Nutzung kostenlos,\r\nSchenkungen als Unterstützung für den Autor werden hier akzeptiert:"
+            "Donations in support of the author are accepted here:": "Schenkungen als Unterstützung für den Autor werden hier akzeptiert:"
         }
     }
 }

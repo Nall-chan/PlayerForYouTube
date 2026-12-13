@@ -9,10 +9,10 @@
 
 # Symcon-Modul: YouTubeMusic <!-- omit in toc -->  
 
-> [!IMPORTANT]
-> Die Anmeldung mit einem Google-Konto ist derzeit noch nicht verfügbar. Sie kommt mit der Anbindung an den OAuth-Dienst von Symcon. Bis dahin funktionieren Suche, Start, Neu, Entdecken, Charts, Liedtexte und die Wiedergabe ohne Anmeldung. Mediathek, Likes und die werbefreie Wiedergabe mit dem eigenen Konto folgen mit der Anmeldung.
+> [!NOTE]
+> Die Anmeldung mit einem Google-Konto über „Mit Google anmelden“ ist vorhanden, aber von Google noch nicht geprüft und freigegeben. Die Anmeldung über ein eigenes Google-Cloud-Projekt ist davon unabhängig. Ohne Anmeldung funktionieren Suche, Start, Neu, Entdecken, Charts, Liedtexte und die Wiedergabe. Mediathek, Likes und die werbefreie Wiedergabe mit dem eigenen Konto brauchen die Anmeldung.
 
-   YouTube Music in der Kachel-Visualisierung von IP-Symcon: Musik suchen, stöbern und abspielen, direkt im Browser der Visualisierung oder auf Chromecast- und TV-Geräten mit YouTube Music. Skripte und Ablaufpläne steuern die Wiedergabe über Statusvariablen und `YTM_*`-Befehle.  
+   YouTube Music in der Kachel-Visualisierung von Symcon: Musik suchen, stöbern und abspielen, direkt im Browser der Visualisierung oder auf Chromecast- und TV-Geräten mit YouTube Music. Skripte und Ablaufpläne steuern die Wiedergabe über Statusvariablen und `YTM_*`-Befehle.  
 
 ![YouTube Music – Start](imgs/readme_start.png)
 
@@ -116,7 +116,7 @@
 
 ## 2. Voraussetzungen
 
-* IP-Symcon ab Version 8.1 mit Kachel-Visualisierung (die Kachel im Vollbild ab 9.1)  
+* Symcon ab Version 8.1 mit Kachel-Visualisierung (die Kachel im Vollbild ab 9.1)  
 * Internetzugang des Symcon-Servers  
 * Für die Wiedergabe in der Kachel: Aufruf der Visualisierung über einen **Hostnamen** (z. B. `symcon.local` oder Symcon Connect), nicht über die IP-Adresse. Der YouTube-Player lehnt Seiten ohne Hostnamen ab (Fehler 150).  
 * Für Chromecast und TV: die Library Chrome Cast (CCast) ab Version 0.51 mit einer Instanz für das Gerät  
@@ -205,7 +205,7 @@
 
 ### 3. Spenden
 
-   Die Library ist für die nicht kommerzielle Nutzung kostenlos, Schenkungen als Unterstützung für den Autor werden hier akzeptiert:  
+   Schenkungen als Unterstützung für den Autor werden hier akzeptiert:  
 
 [![PayPal.Me](https://img.shields.io/badge/PayPal-Me-lightblue.svg)](https://paypal.me/Nall4chan)  
 

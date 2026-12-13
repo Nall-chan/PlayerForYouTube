@@ -18,7 +18,7 @@
 - [1. Funktionsumfang](#1-funktionsumfang)
 - [2. Voraussetzungen](#2-voraussetzungen)
 - [3. Software-Installation](#3-software-installation)
-- [4. Einrichten der Instanzen in IP-Symcon](#4-einrichten-der-instanzen-in-ip-symcon)
+- [4. Einrichten der Instanzen in Symcon](#4-einrichten-der-instanzen-in-symcon)
   - [Eigenschaften](#eigenschaften)
   - [Anmelden und Abmelden](#anmelden-und-abmelden)
 - [5. Statusvariablen](#5-statusvariablen)
@@ -34,7 +34,7 @@
 
 ## 1. Funktionsumfang
 
-* Anmeldung mit dem eigenen Google-Konto (Device Flow), Speichern und automatisches Erneuern des Tokens.  
+* Anmeldung mit dem eigenen Google-Konto über „Mit Google anmelden“ (Symcon Connect) oder über ein eigenes Google-Cloud-Projekt, Speichern und automatisches Erneuern des Tokens.  
 * Suche, Startseite, Charts, Neuheiten, Stimmungen, Mediathek, Playlists, Alben und Künstlerseiten über InnerTube (inoffiziell).  
 * Warteschlange (Radio) und synchroner Liedtext zu einem Titel.  
 * Bewerten von Titeln (Like/Dislike) über die YouTube Data API v3.  
@@ -43,15 +43,15 @@
 
 ## 2. Voraussetzungen
 
-* IP-Symcon ab Version 8.1  
+* Symcon ab Version 8.1  
 * Internetzugang des Symcon-Servers  
-* Für die Anmeldung: Google-Cloud-Projekt mit aktivierter YouTube Data API v3 und ein OAuth-Client vom Typ **TVs und Geräte mit beschränkter Eingabe** (siehe [Haupt-README](../README.md#zur-integration-von-geräten))  
+* Für die Anmeldung: ein aktives Symcon Connect, alternativ ein eigenes Google-Cloud-Projekt mit aktivierter YouTube Data API v3 und einem OAuth-Client vom Typ **Fernseher und Geräte mit begrenzter Eingabe**  
 
 ## 3. Software-Installation
 
 Dieses Modul ist Bestandteil der [YouTubeMusic-Library](../).  
 
-## 4. Einrichten der Instanzen in IP-Symcon
+## 4. Einrichten der Instanzen in Symcon
 
    Unter Instanz hinzufügen ist das Modul 'YouTube Music Account' (Alias 'YouTube Account') zu finden. Die Instanz hat keine übergeordnete Instanz. Die [YouTube Music Player](../YouTube%20Music%20Player/) hängen als Kinder an ihr.  
 
@@ -59,36 +59,34 @@ Dieses Modul ist Bestandteil der [YouTubeMusic-Library](../).
 
    ![Konfiguration des YouTube Music Account](imgs/config.png)  
 
-   Das Bild zeigt die Instanz nach der Anmeldung: Die Client-ID ist maskiert, das Clientschlüssel-Feld zeigt nur Punkte. Unten ist der Bereich `Anfragen heute` aufgeklappt.  
+   Das Bild zeigt die Instanz nach der Anmeldung. Unten ist der Bereich `Anfragen heute` aufgeklappt.  
 
 ### Eigenschaften
 
-|    Eigenschaft    |     Name     |  Typ   | Standardwert |                          Beschreibung                           |
-| :---------------: | :----------: | :----: | :----------: | :-------------------------------------------------------------: |
-|     Client ID     |   ClientId   | string |   (leer)     |       Client-ID des OAuth-Clients aus dem Google-Cloud-Projekt   |
-|  Client secret    | ClientSecret | string |   (leer)     |                 Client-Secret desselben OAuth-Clients            |
+   Die Instanz hat keine Eigenschaften. Anmeldedaten und Token speichert sie intern, sie erscheinen nicht in der Konfiguration.  
 
-```php
-IPS_SetProperty(12345, 'ClientId', '1234567890-abc.apps.googleusercontent.com');
-IPS_SetProperty(12345, 'ClientSecret', 'GOCSPX-…');
-IPS_ApplyChanges(12345);
-```
-
-   Statuscodes: `102` aktiv, `201` Anmeldung abgelaufen (z. B. Token vom Nutzer widerrufen oder Testprojekt nach 7 Tagen). Dann erneut anmelden.  
+   Statuscodes: `102` aktiv, `201` Anmeldung abgelaufen (z. B. Zugriff im Google-Konto widerrufen oder eigenes Cloud-Projekt im Status „Testen“ nach 7 Tagen). Dann erneut anmelden.  
 
 ### Anmelden und Abmelden
 
-> [!IMPORTANT]
-> Die Anmeldung für alle Nutzer kommt mit der Anbindung an den OAuth-Dienst von Symcon und ist derzeit noch nicht verfügbar. Die Felder Client-ID und Client-Secret sind eine Übergangslösung mit einem eigenen Google-Cloud-Projekt und können sich noch ändern.
+> [!NOTE]
+> Die Anmeldung mit einem Google-Konto über „Mit Google anmelden“ ist vorhanden, aber von Google noch nicht geprüft und freigegeben. Die Anmeldung über ein eigenes Google-Cloud-Projekt ist davon unabhängig.
 
-1. Client-ID und Client-Secret eintragen und `Übernehmen`.  
-2. `Mit Google anmelden`: Die Anmeldeseite öffnet sich, ein Popup zeigt den Code. Mit dem Google-Konto anmelden und den Code eingeben.  
+   **Mit Google anmelden** (braucht ein aktives Symcon Connect):  
+
+1. `Mit Google anmelden`: Die Anmeldeseite von Google öffnet sich.  
+2. Mit dem Google-Konto anmelden und den Zugriff erlauben.  
+
+   **Mit eigenem Google-Cloud-Projekt anmelden …** (ohne Symcon Connect):  
+
+1. Die Schaltfläche öffnet ein Popup. Dort Client-ID und Client-Secret des OAuth-Clients eintragen und `Mit Google anmelden` wählen.  
+2. Die Anmeldeseite öffnet sich, ein Popup zeigt den Code. Mit dem Google-Konto anmelden und den Code eingeben.  
 3. Die Anmeldung schließt sich selbstständig ab, das Formular lädt neu.  
 
    `Abmelden` widerruft das Token bei Google und löscht die gespeicherten Anmeldedaten.  
 
 > [!IMPORTANT]
-> Mit einem Cloud-Projekt im Status „Testen“ läuft das Token nach 7 Tagen ab. Das Projekt dauerhaft auf „In Produktion“ stellen.
+> Mit einem eigenen Cloud-Projekt im Status „Testen“ läuft das Token nach 7 Tagen ab. Das Projekt dauerhaft auf „In Produktion“ stellen.
 
    Der Bereich `Anfragen heute` zeigt je Kategorie Anfragen und Fehler. Nur die YouTube Data API zählt gegen das Tageskontingent (10.000 Einheiten, Wechsel um 0 Uhr Pacific Time). InnerTube ist inoffiziell und hat kein veröffentlichtes Limit.  
 
@@ -194,7 +192,7 @@ string|false YTM_ApiRequest(integer $InstanzID, string $Method, string $Url, str
 
 ### 2. Spenden
 
-   Die Library ist für die nicht kommerzielle Nutzung kostenlos, Schenkungen als Unterstützung für den Autor werden hier akzeptiert:  
+   Schenkungen als Unterstützung für den Autor werden hier akzeptiert:  
 
 [![PayPal.Me](https://img.shields.io/badge/PayPal-Me-lightblue.svg)](https://paypal.me/Nall4chan)  
 

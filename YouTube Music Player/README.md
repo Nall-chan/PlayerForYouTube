@@ -18,7 +18,7 @@
 - [1. Funktionsumfang](#1-funktionsumfang)
 - [2. Voraussetzungen](#2-voraussetzungen)
 - [3. Software-Installation](#3-software-installation)
-- [4. Einrichten der Instanzen in IP-Symcon](#4-einrichten-der-instanzen-in-ip-symcon)
+- [4. Einrichten der Instanzen in Symcon](#4-einrichten-der-instanzen-in-symcon)
   - [Eigenschaften](#eigenschaften)
   - [Gerätetyp Kachel](#gerätetyp-kachel)
   - [Gerätetyp Chrome Cast](#gerätetyp-chrome-cast)
@@ -46,7 +46,7 @@
 
 ## 2. Voraussetzungen
 
-* IP-Symcon ab Version 8.1, für die Vollbild-Kachel ab 9.1  
+* Symcon ab Version 8.1, für die Vollbild-Kachel ab 9.1  
 * Eine Instanz [YouTube Music Account](../YouTube%20Music%20Account/) als übergeordnete Instanz  
 * Kachel-Wiedergabe: Aufruf der Visualisierung über einen **Hostnamen**, nicht über die IP-Adresse (sonst meldet der YouTube-Player Fehler 150)  
 * Chrome Cast: eine Chrome-Cast-Instanz (CCast) für das Gerät  
@@ -58,7 +58,7 @@
 
 Dieses Modul ist Bestandteil der [YouTubeMusic-Library](../).  
 
-## 4. Einrichten der Instanzen in IP-Symcon
+## 4. Einrichten der Instanzen in Symcon
 
    Unter Instanz hinzufügen ist das Modul 'YouTube Music Player' (Alias 'YouTube Player') zu finden. Als übergeordnete Instanz wird ein [YouTube Music Account](../YouTube%20Music%20Account/) gewählt.  
 
@@ -254,7 +254,7 @@ bool YTM_SetRating(integer $InstanzID, string $VideoId, string $Rating);
 
 ### 2. Spenden
 
-   Die Library ist für die nicht kommerzielle Nutzung kostenlos, Schenkungen als Unterstützung für den Autor werden hier akzeptiert:  
+   Schenkungen als Unterstützung für den Autor werden hier akzeptiert:  
 
 [![PayPal.Me](https://img.shields.io/badge/PayPal-Me-lightblue.svg)](https://paypal.me/Nall4chan)  
 
