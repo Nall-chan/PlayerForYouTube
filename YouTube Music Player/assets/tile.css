@@ -1,18 +1,28 @@
-/* YouTube Music Player – Kachel. Farben aus dem Thema der Visualisierung: die Kachel-Visu stellt
-   nur --accent-color, --content-color und --card-color sowie die Schrift Poppins bereit (geprüft
-   2026-10-29); weitere Werte des Designeditors (Fehlerfarbe, Eckenradius) kommen nicht an. Größenstufen setzt core.js als Klasse
-   (size-mini, size-compact, size-full) nach der Größe der Kachel. */
+/* YouTube Music Player – Kachel.
+   Farben nur aus dem Design der Kachel-Visualisierung (CSS-Variablen der Visu), Abstufungen per color-mix().
+   Die Rückfallwerte gelten nur ohne Visu (z. B. Vorschau im Browser).
+   Abweichung vom einheitlichen Kachel-Design (genehmigte Ausnahme für Medienplayer): eigenes Layout mit Cover,
+   Steuerung, Navigation und Container-Queries statt Kopf, Spalten und Gruppen; eigene Größenstufen
+   (size-mini, size-compact, size-full, ohne size-wide), die core.js nach der Größe der Kachel setzt, weil der
+   Player ab der Stufe Voll Inhalte statt Kennzahlen zeigt. Farben, Schrift, Auswahl-Chips (.seg) und Balken
+   folgen dem einheitlichen Design. */
 :root {
   --accent: var(--accent-color, #00cdab);
+  --on-accent: var(--on-accent-color, #fff);
   --text: var(--content-color, #1d1d1f);
+  --card: var(--card-color, #fff);
+  --chart: var(--chart-color, var(--accent));
+  --disabled: var(--disabled-color, color-mix(in srgb, var(--text) 40%, transparent));
+  --error: var(--error-color, #e5484d);
+  --on-error: var(--on-error-color, #fff);
   --muted: color-mix(in srgb, var(--text) 60%, transparent);
-  --surface: color-mix(in srgb, var(--text) 8%, transparent);
-  --line: color-mix(in srgb, var(--text) 20%, transparent);
+  --surface: color-mix(in srgb, var(--text) 7%, transparent);
+  --line: color-mix(in srgb, var(--text) 18%, transparent);
   --radius: 12px;
   /* Platz für den Maximieren-Pfeil oben rechts (0, wenn die Kachel eine Überschrift hat; core.js) */
   --corner: 34px;
 }
-html, body { margin: 0; height: 100%; overflow: hidden; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
 /* Platz für die Überschrift der Kachel (--title-space setzt core.js aus margintop der Visu) */
 body { box-sizing: border-box; padding-top: var(--title-space, 0px); }
 body { font: 14px/1.35 Poppins, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: var(--text); }
@@ -25,13 +35,14 @@ svg { width: 1em; height: 1em; fill: currentColor; display: block; }
 .icon-btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; font-size: 28px; flex: none; }
 .icon-btn:hover { background: var(--surface); }
 .icon-btn.big { width: 60px; height: 60px; font-size: 44px; }
-.primary { background: var(--accent); color: #fff; border-radius: 8px; padding: 0 14px; display: grid; place-items: center; }
+.primary { background: var(--accent); color: var(--on-accent); border-radius: 8px; padding: 0 14px; display: grid; place-items: center; }
 
-/* Fortschritt und Lautstärke: gefüllter Teil über --fill (core.js) */
-input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; border-radius: 2px; margin: 0;
-  background: linear-gradient(to right, var(--accent) var(--fill, 0%), var(--line) var(--fill, 0%)); cursor: pointer; }
-input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); border: 0; }
-input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); border: 0; }
+/* Fortschritt und Lautstärke: gefüllter Teil über --fill (core.js). Maße und Farben wie der Balken (.bar) des
+   einheitlichen Designs (6 px, Radius 3 px, Hintergrund --line, Füllung --chart); als Schieberegler, weil bedienbar. */
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 3px; margin: 0;
+  background: linear-gradient(to right, var(--chart) var(--fill, 0%), var(--line) var(--fill, 0%)); cursor: pointer; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--chart); border: 0; }
+input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--chart); border: 0; }
 
 /* Hintergrund: Cover weichgezeichnet (Kompakt und „Läuft gerade“) */
 /* Füllt auch den Titelbereich der Kachel (body schneidet ab, nicht .app) */
@@ -67,7 +78,7 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 
 
 /* Geräteauswahl */
 .sheet { position: absolute; left: 8px; right: 8px; bottom: 8px; max-height: calc(100% - 16px); z-index: 6; display: flex; flex-direction: column;
-  border-radius: 14px; background: color-mix(in srgb, var(--card-color, #fff) 92%, var(--text) 8%); box-shadow: 0 6px 24px #0006; overflow: hidden; }
+  border-radius: 12px; background: color-mix(in srgb, var(--card) 92%, var(--text) 8%); box-shadow: 0 6px 24px #0006; overflow: hidden; }
 .sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 6px 6px 6px 14px; font-size: 15px; }
 .dev-list { overflow: auto; padding: 0 6px 8px; }
 .dev-row { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 10px; cursor: pointer; }
@@ -98,6 +109,13 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 
 .size-mini.tiny .info { flex-direction: column; align-items: stretch; gap: 2px; }
 .size-mini.tiny .meta { flex: none; text-align: center; padding: 0 22px; }
 .size-mini.tiny .controls { gap: 16px; }
+/* Kleinste Rastergrößen (z. B. 1 × 1): nur Titel und Wiedergabe; der Titel weicht dem Maximieren-Pfeil nach links aus */
+.size-mini.micro #bPrev, .size-mini.micro #bNext, .size-mini.micro .sub { display: none; }
+.size-mini.micro .meta { text-align: left; padding: 0 calc(max(var(--corner), 12px) - 12px) 0 0; }
+/* Sehr niedrig (1 × 1 mit Überschrift der Kachel): nur die Wiedergabe-Taste */
+.size-mini.flat .meta { display: none; }
+.size-mini.flat .player { padding-top: 0; padding-bottom: 0; }
+.size-mini.flat .icon-btn.big { width: 40px; height: 40px; font-size: 32px; }
 
 /* Kompakt: Cover links, Steuerung rechts */
 /* Große Kacheln: --ui (core.js) vergrößert den Steuerblock per zoom; Cover und Video bleiben ungezoomt */
@@ -124,14 +142,18 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 
 .size-full.np-open .np-only { display: grid; }
 
 /* Navigation: schmal als Reiter oben, breit als Seitenleiste */
-.nav { display: flex; gap: 4px; padding: 8px 12px 0; overflow-x: auto; flex: none; scrollbar-width: none; }
-.nav-item { display: flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 18px; color: var(--muted); white-space: nowrap; font-size: 14px; flex: none; }
+/* Schmal: Pill-Gruppe wie die Auswahl-Chips (.seg), gewählter Bereich in Akzentfarbe. Sie endet vor dem
+   Maximieren-Pfeil (--corner) und lässt sich seitlich schieben (Touch, Mausrad, Ziehen; views.js) */
+.nav { display: flex; gap: 2px; align-self: flex-start; box-sizing: border-box; max-width: calc(100% - 24px - var(--corner)); margin: 8px 12px 0; padding: 3px;
+  border-radius: 999px; background: var(--surface); overflow-x: auto; flex: none; scrollbar-width: none; overscroll-behavior-x: contain; }
+.nav-item { display: flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; color: var(--muted); white-space: nowrap; font-size: 13px; flex: none; }
 .nav-item svg { font-size: 18px; }
-.nav-item:hover { background: var(--surface); }
-.nav-item.sel { color: var(--text); background: var(--surface); font-weight: 600; }
+.nav-item:hover:not(.sel) { background: var(--line); }
+.nav-item.sel { color: var(--on-accent); background: var(--accent); font-weight: 600; }
 .wide .content { flex-direction: row; }
-.wide .nav { flex-direction: column; width: 190px; padding: 16px 10px; overflow: auto; }
-.wide .nav-item { border-radius: 10px; font-size: 15px; }
+.wide .nav { flex-direction: column; align-self: stretch; gap: 4px; width: 190px; max-width: none; margin: 0; padding: 16px 10px; border-radius: 0; background: none; overflow: auto; }
+.wide .nav-item { padding: 7px 12px; border-radius: 10px; font-size: 15px; }
+.wide .nav-item:hover:not(.sel) { background: var(--surface); }
 
 /* Seite */
 .view { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
@@ -141,12 +163,13 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 
 .view-title { flex: 1; min-width: 0; }
 .view-title h1 { margin: 0; font-size: 24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .view-title small { color: var(--muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.play-all { display: inline-flex; gap: 6px; align-items: center; height: 34px; border-radius: 17px; padding: 0 16px; font-weight: 600; margin-top: 8px; }
+.play-all { display: inline-flex; gap: 6px; align-items: center; height: 34px; border-radius: 8px; padding: 0 16px; font-weight: 600; margin-top: 8px; }
 .play-all svg { font-size: 18px; }
 .view-body { flex: 1; min-height: 0; overflow: auto; padding: 0 20px 16px; }
 .view-body h2 { font-size: 18px; margin: 18px 0 8px; }
 .status { color: var(--muted); }
-.more { display: block; margin: 14px auto 0; padding: 8px 18px; border-radius: 18px; background: var(--surface); }
+.more { display: block; margin: 14px auto 0; padding: 8px 18px; border-radius: 8px; background: var(--surface); }
+.more:disabled { color: var(--disabled); cursor: default; }
 
 /* Kartenreihe */
 /* Wischen: Reihe scrollt für sich, am Ende geht die Geste nicht an die Visu weiter */
@@ -183,11 +206,15 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 
 
 /* Suche */
 .search { display: flex; gap: 8px; max-width: 640px; margin-top: 4px; }
-.search input { flex: 1; min-width: 0; font: inherit; color: inherit; padding: 8px 12px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); }
-.search .primary { border-radius: 18px; font-size: 18px; }
-.chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 4px; }
-.chip { padding: 5px 12px; border-radius: 16px; background: var(--surface); font-size: 13px; }
-.chip.sel { background: var(--accent); color: #fff; }
+.search input { flex: 1; min-width: 0; font: inherit; color: inherit; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); }
+.search .primary { font-size: 18px; }
+/* Auswahl-Chips (Filter der Suche, Reiter der Mediathek): Pill-Gruppe wie im einheitlichen Design,
+   einzeilig, bei Platzmangel seitlich scrollbar */
+.seg { display: flex; width: fit-content; max-width: 100%; border-radius: 999px; background: var(--surface); padding: 3px; gap: 2px; margin: 10px 0 4px;
+  overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.seg button { flex: none; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; white-space: nowrap; }
+.seg button.on { background: var(--accent); color: var(--on-accent); }
+.seg button:hover:not(.on) { background: var(--line); }
 
 /* Liedtext */
 .lyrics { white-space: pre-line; font-size: 18px; line-height: 1.6; font-weight: 600; max-width: 720px; }
@@ -198,7 +225,7 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 
 .lyric.past { color: color-mix(in srgb, var(--text) 45%, transparent); }
 .lyric.now { color: var(--text); transform: scale(1.06); }
 .size-full .mini { display: flex; position: absolute; left: 12px; right: 12px; bottom: 10px; height: 56px; align-items: center; gap: 10px; padding: 0 8px;
-  border-radius: 14px; background: color-mix(in srgb, var(--card-color, #fff) 82%, var(--text) 8%); box-shadow: 0 4px 18px #0003; cursor: pointer; }
+  border-radius: 12px; background: color-mix(in srgb, var(--card) 82%, var(--text) 8%); box-shadow: 0 4px 18px #0003; cursor: pointer; }
 .mini-art { flex: none; width: 42px; height: 42px; border-radius: 8px; background: var(--surface) center / cover no-repeat; }
 .mini-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .mini-txt b, .mini-txt small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -221,6 +248,6 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 
   .size-full.np-open .info { width: auto; justify-self: stretch; }
 }
 
-.notice { position: absolute; left: 12px; right: 12px; bottom: 74px; padding: 8px 12px; border-radius: 8px; background: #c0392b; color: #fff; font-size: 13px; z-index: 5; }
+.notice { position: absolute; left: 12px; right: 12px; bottom: 74px; padding: 8px 12px; border-radius: 10px; background: var(--error); color: var(--on-error); font-size: 13px; box-shadow: 0 2px 8px #0004; z-index: 5; }
 .size-mini .notice, .size-compact .notice { bottom: 8px; }
-.notice-link { color: #fff; font-weight: 600; text-decoration: underline; white-space: nowrap; }
+.notice-link { color: var(--on-error); font-weight: 600; text-decoration: underline; white-space: nowrap; }

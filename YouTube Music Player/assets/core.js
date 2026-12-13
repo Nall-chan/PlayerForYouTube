@@ -395,6 +395,9 @@
     app.classList.toggle('narrow', size === 'mini' ? w < 520 : w < 460);
     app.classList.toggle('low', h < 260);
     app.classList.toggle('tiny', size === 'mini' && w < 400);
+    // Kleinste Rastergrößen (z. B. 1 × 1): nur Titel und Wiedergabe, mit Überschrift der Kachel nur Wiedergabe
+    app.classList.toggle('micro', size === 'mini' && w < 170);
+    app.classList.toggle('flat', size === 'mini' && h < 70);
     app.classList.toggle('np-open', nowPlaying && size === 'full');
     app.classList.toggle('wide', size === 'full' && w >= 900);
     // Große Kacheln: Steuerung mitwachsen lassen (CSS zoom auf .info), in Schritten von 0,05 gegen Flackern beim Ziehen

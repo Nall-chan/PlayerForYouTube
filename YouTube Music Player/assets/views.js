@@ -56,6 +56,41 @@ window.YTMViews = function (api) {
       b.onclick = () => show(name);
       nav.append(b);
     });
+    // Gewählten Bereich in den sichtbaren Teil der Leiste holen
+    const sel = nav.querySelector('.sel');
+    if (sel) sel.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+  // Schmale Leisten (Navigation, Auswahl-Chips) haben keine Bildlaufleiste: Mausrad und Ziehen mit der Maus schieben sie seitlich
+  function sideScroll(root) {
+    const bar = e => { const b = e.target.closest('.nav, .seg'); return b && b.scrollWidth > b.clientWidth && !b.closest('.wide .nav') ? b : null; };
+    root.addEventListener('wheel', e => {
+      const b = bar(e);
+      if (!b || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      b.scrollLeft += e.deltaY;
+      e.preventDefault();
+    }, { passive: false });
+    let drag = null;
+    root.addEventListener('pointerdown', e => {
+      const b = e.pointerType === 'mouse' && e.button === 0 ? bar(e) : null;
+      if (b) drag = { bar: b, x: e.clientX, moved: false };
+    });
+    window.addEventListener('pointermove', e => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) < 6) return;
+      drag.moved = true;
+      drag.bar.scrollLeft -= dx;
+      drag.x = e.clientX;
+    });
+    window.addEventListener('pointerup', () => {
+      if (drag && drag.moved) {
+        // den Klick, der auf das Loslassen folgt, verwerfen
+        const stop = ev => { ev.stopPropagation(); ev.preventDefault(); };
+        window.addEventListener('click', stop, { capture: true, once: true });
+        setTimeout(() => window.removeEventListener('click', stop, { capture: true }), 0);
+      }
+      drag = null;
+    });
   }
   function show(name) {
     if (!MAIN[name]) name = 'home';
@@ -121,7 +156,7 @@ window.YTMViews = function (api) {
     // Reiter (Mediathek mit Anmeldung): Auswahl wie die Filter der Suche, jeder Reiter lädt seinen Inhalt nach
     if (!continued && (data.tabs || []).length && data.client) {
       const chips = document.createElement('div');
-      chips.className = 'chips';
+      chips.className = 'seg';
       const results = document.createElement('div');
       // Gewählter Reiter je Kachel gemerkt (wie der Bereich)
       const tabKey = api.storageKey + '-tab';
@@ -129,15 +164,15 @@ window.YTMViews = function (api) {
       try { remembered = sessionStorage.getItem(tabKey) || ''; } catch (e) { /* kein Speicher */ }
       let restore = null;
       data.tabs.forEach(tab => {
-        const c = text('button', tab.title, 'chip' + (tab.selected ? ' sel' : ''));
+        const c = text('button', tab.title, tab.selected ? 'on' : '');
         if (remembered === tab.title && !tab.selected) restore = c;
         c.onclick = () => {
           try { sessionStorage.setItem(tabKey, tab.title); } catch (e) { /* kein Speicher */ }
-          chips.querySelectorAll('.chip').forEach(x => x.classList.toggle('sel', x === c));
+          chips.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === c));
           results.textContent = '';
           status(results, T('Loading…'));
           query({ kind: 'more', token: tab.token, client: data.client }, (next, error) => {
-            if (stack[stack.length - 1] !== page || !c.classList.contains('sel')) return;
+            if (stack[stack.length - 1] !== page || !c.classList.contains('on')) return;
             results.textContent = '';
             if (next) renderShelves(results, Object.assign({}, next, { tabs: [] }), page); else status(results, error || T('Nothing found'));
           });
@@ -301,10 +336,10 @@ window.YTMViews = function (api) {
     go.className = 'primary';
     go.innerHTML = api.icon('search');
     const chips = document.createElement('div');
-    chips.className = 'chips';
+    chips.className = 'seg';
     FILTERS.forEach(([value, label]) => {
       const c = document.createElement('button');
-      c.className = 'chip' + (search.filter === value ? ' sel' : '');
+      c.className = search.filter === value ? 'on' : '';
       c.textContent = T(label);
       c.onclick = () => { search.filter = value; run(); };
       chips.append(c);
@@ -314,7 +349,7 @@ window.YTMViews = function (api) {
     body.append(form, chips, results);
     const run = () => {
       search.query = input.value.trim();
-      chips.querySelectorAll('.chip').forEach((c, i) => c.classList.toggle('sel', FILTERS[i][0] === search.filter));
+      chips.querySelectorAll('button').forEach((c, i) => c.classList.toggle('on', FILTERS[i][0] === search.filter));
       results.textContent = '';
       if (!search.query) return;
       const link = api.parseLink(search.query);
@@ -421,7 +456,7 @@ window.YTMViews = function (api) {
   function dragScroll(body) {
     let drag = null;
     body.addEventListener('pointerdown', e => {
-      if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('input, button.chip, .search')) return;
+      if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('input, .seg, .search')) return;
       drag = { x: e.clientX, y: e.clientY, row: e.target.closest('.cards:not(.grid)'), axis: '', moved: false };
     });
     window.addEventListener('pointermove', e => {
@@ -449,6 +484,7 @@ window.YTMViews = function (api) {
     });
   }
   dragScroll($('vBody'));
+  sideScroll(document);
 
   $('vBack').innerHTML = api.icon('back');
   $('vBack').title = T('Back');

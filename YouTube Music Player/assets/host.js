@@ -116,11 +116,13 @@
     if (!box) {
       box = document.createElement('div');
       box.id = id;
+      // Abweichung vom Kachel-Design: Der Rahmen liegt im Hauptfenster der Visu, nicht in der Kachel. Schwarz mit
+      // weißer Schrift ist fest, wie bei einem Videobild üblich, unabhängig vom Design der Visu.
       box.style.cssText = 'position:fixed;left:0;top:0;width:' + VIDEO_W + 'px;height:' + (VIDEO_H + BAR_H) + 'px;z-index:2147483000;'
         + 'background:#000;border-radius:10px;overflow:hidden;box-shadow:0 6px 24px #0009;display:none';
       const bar = document.createElement('div');
       bar.className = 'ytm-bar';
-      bar.style.cssText = 'height:' + BAR_H + 'px;color:#fff;font:12px sans-serif;display:flex;align-items:center;justify-content:space-between;'
+      bar.style.cssText = 'height:' + BAR_H + 'px;color:#fff;font:12px Poppins,sans-serif;display:flex;align-items:center;justify-content:space-between;'
         + 'padding:0 8px;cursor:move;user-select:none;touch-action:none';
       const label = document.createElement('span');
       label.textContent = this.cfg.playerName || 'YouTube Music';

@@ -157,6 +157,19 @@
 
 ### 2. Changelog
 
+**Version 0.14:**  
+
+**Geändertes Verhalten**  
+
+* Kachel: Das Aussehen folgt dem einheitlichen Design der Kacheln. Alle Farben kommen aus der Visualisierung, auch die Farbe für Fehlermeldungen und die Schrift auf Akzentflächen.  
+* Kachel: Die Filter der Suche und die Reiter der Mediathek sind eine zusammenhängende Gruppe von Auswahl-Chips. Passt sie nicht in die Breite, lässt sie sich seitlich schieben.  
+* Kachel: Die Bereiche (Suche, Start, … Liedtext) schmaler Kacheln sind ebenfalls eine solche Gruppe, der gewählte Bereich hat die Akzentfarbe. Die Leiste endet vor dem Maximieren-Pfeil und lässt sich per Touch, Mausrad oder Ziehen mit der Maus seitlich schieben.  
+* Kachel: Die Balken für Fortschritt und Lautstärke sind etwas höher und nutzen die Diagrammfarbe der Visualisierung.  
+
+**Fehlerbehebungen**  
+
+* Kachel: In der kleinsten Rastergröße (1 × 1) überlagerten sich der Name der Kachel und der Titel. Sie zeigt jetzt nur den Titel und die Wiedergabe-Taste.  
+
 **Version 0.13:**  
 
 **Fehlerbehebungen**  

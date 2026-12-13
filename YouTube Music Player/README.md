@@ -139,15 +139,18 @@ IPS_ApplyChanges(12345);
 
 ### Kachel Visualisierung
 
-   Die Instanz liefert eine eigene HTML-Kachel (Visualisierungstyp „Vollbild“ ab Symcon 9.1, sonst Kachel). Die Farben folgen der Visualisierung (Akzent-, Inhalts- und Kartenfarbe), die Schrift ist Poppins. Titel und Maximieren der Kachel gehören dem Nutzer: Das Modul setzt sie nicht.  
+   Die Instanz liefert eine eigene HTML-Kachel (Visualisierungstyp „Vollbild“ ab Symcon 9.1, sonst Kachel). Alle Farben folgen der Visualisierung (zum Beispiel Akzent-, Inhalts-, Karten-, Diagramm- und Fehlerfarbe), die Schrift ist Poppins. Titel und Maximieren der Kachel gehören dem Nutzer: Das Modul setzt sie nicht.  
 
-   ![Kachel in der Stufe Kompakt](imgs/tile_instance.png)  
+   ![Kachel 1 × 1](imgs/tile_instance_1x1.png)  
+   ![Kachel 3 × 2](imgs/tile_instance_3x2.png)  
+   ![Kachel 7 × 4](imgs/tile_instance_7x4.png)  
+   ![Kachel maximiert](imgs/tile_instance_full.png)  
 
-   Das Bild zeigt die Kachel in der Stufe Kompakt (ca. 2 × 3 Felder) mit Cover, Titel, Fortschritt, Steuerung und Lautstärke.  
+   Die Bilder zeigen die Kachel in den Rastergrößen 1 × 1 und 3 × 2 (Stufe Mini) sowie 7 × 4 (Stufe Kompakt) mit Cover, Titel, Fortschritt, Steuerung, Lautstärke und Geräteauswahl. Das letzte Bild zeigt die maximierte Kachel (Stufe Voll) mit den Bereichen, der Startseite und dem Mini-Player.  
 
    **Größenstufen** (nach der Größe der Kachel):  
 
-* **Mini** (unter 200 px Höhe): Titel und Steuerung, bei genug Breite mit Cover und Lautstärke.  
+* **Mini** (unter 200 px Höhe): Titel und Steuerung, bei genug Breite mit Cover und Lautstärke. Die kleinste Rastergröße (1 × 1) zeigt nur den Titel und die Wiedergabe-Taste.  
 * **Kompakt:** Cover, Titel, Fortschritt, Steuerung, Lautstärke und Geräteauswahl über einem Farbverlauf aus dem Cover. Breite Kacheln zeigen Cover und Steuerung mittig, große Kacheln vergrößern die Steuerung mit. Hat die Kachel einen Titel, füllt der Farbverlauf auch den Titelbereich.  
 * **Voll** (ab ca. 640 × 420 px oder maximiert): Bereiche als Seitenleiste (breit) bzw. Reiter (schmal), unten der Mini-Player. Ein Tipp auf den Mini-Player öffnet „Läuft gerade“ (Cover links, Steuerung rechts bzw. darunter); der Pfeil oben schließt es wieder.  
 
